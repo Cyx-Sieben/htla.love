@@ -1,6 +1,6 @@
 // Raise the version when updating offline assets.
-const cacheName='little-home-v1-'+new URL(self.registration.scope).pathname;
-const files=['./','index.html','style.css','app.js','data.js','activities.js','booth.js','spotify.js','manifest.webmanifest',...['boy.svg','girl.svg','cat-boy.svg','cat-girl.svg','lion-boy.svg','lion-girl.svg','puppy.svg','envelope.svg','icon.png','icon-512.png','home-stitch.ttf'].map(n=>'art/'+n)];
+const cacheName='little-home-v2-'+new URL(self.registration.scope).pathname;
+const files=['./','index.html','style.css','app.js','data.js','activities.js','booth.js','celebrations.js','spotify.js','manifest.webmanifest',...['boy.svg','girl.svg','cat-boy.svg','cat-girl.svg','lion-boy.svg','lion-girl.svg','puppy.svg','envelope.svg','flower-stall.svg','wish-cake.svg','wish-cake-unlit.svg','icon.png','icon-512.png','home-stitch.ttf'].map(n=>'art/'+n)];
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(files)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{

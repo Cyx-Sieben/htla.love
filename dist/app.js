@@ -146,7 +146,7 @@ function doodle(type){
   return '<svg class="gift-doodle" viewBox="0 0 60 48" shape-rendering="crispEdges" aria-hidden="true">'+doodles[type]+'</svg>'
 }
 const corners=[
-  ['flowers','The flower stall','Pick a few stems and tie them up.','#e3ecd3','<img src="art/flower-stall.svg" alt="">'],
+  ['flowers','The flower stall','Design a bouquet and open your memory stick.','#e3ecd3','<img src="art/flower-stall.svg" alt="">'],
   ['birthday','Your birthday','A wish for December 22.','#f3dce2','<img src="art/wish-cake.svg" alt="">'],
 ['maze','Find me for a hug','A tiny maze with me at the end.','#dbe9d8','<span class="duo">'+img('girl')+img('boy')+'</span>'],
 ['sea','I miss him','Meet me by the waves.','#cce2ec','<span class="duo">'+img('lion-girl')+img('lion-boy')+'</span>'],
@@ -212,3 +212,5 @@ routes.music=()=>{
 };
 window.Music?.init();
 if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+if(location.hash==='#home') goHome();

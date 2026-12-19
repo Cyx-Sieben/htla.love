@@ -65,3 +65,7 @@ The following free static hosting options normally give anyone with the URL acce
 | dist/manifest.webmanifest and dist/sw.js | Installation and offline assets |
 
 In a maze, # is a hedge and . is a path. Keep the start at row 2, column 2 and the goal at row 5, column 5 of each 9-by-9 grid. Stories use blank lines between paragraphs. To update the offline asset list after adding files, edit sw.js. Test any changes with reduced motion and a narrow viewport.
+
+## Bouquet and memory stick
+
+The flower stall now opens its own interactive experience. For components, setup, asset sizes and personalization, see [the feature guide](bouquet/README.md).

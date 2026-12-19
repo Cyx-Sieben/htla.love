@@ -1,3 +1,5 @@
 .openai/
 .vercel/
 .env*
+
+node_modules/

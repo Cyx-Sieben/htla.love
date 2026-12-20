@@ -26,11 +26,11 @@ The optional password is a client-side surprise gate. Source and bundled assets 
 | src/main.tsx | Host navigation, scene routing, unlock screen, help dialog and sound controls |
 | src/Builder.tsx | Three-step flower count, wrapping and ribbon controls, tag and finished arrangement |
 | src/Bouquet.tsx | Reusable SVG flower heads, composed bouquet, PNG rasterization and export |
-| src/Scenes.tsx | Bottom-up LED bloom and drag/tap USB loading scene |
+| src/Scenes.tsx | Bottom-up LED bloom |
 | src/Desktop.tsx | Draggable windows, taskbar, focus order, guided mode and memory items |
 | src/MemoryMap.tsx | Lazy Leaflet map, photo pins and accessible location buttons |
 | src/store.ts | Typed Zustand store, local persistence and validation |
-| src/sounds.ts | Synthesized clicks, flower pop, paper rustle, USB tone and optional soft music |
+| src/sounds.ts | Synthesized clicks, flower pop, paper rustle and optional soft music |
 | src/style.css | Responsive design, paper textures, window chrome and motion preferences |
 | scripts/offline.mjs | Updates host offline assets after the Vite build |
 
@@ -42,15 +42,15 @@ The optional password is a client-side surprise gate. Source and bundled assets 
 | public/hills.svg | 800 × 520 | Pixel-art desktop wallpaper |
 | fonts/home-stitch.ttf | Vector font | Host’s handmade pixel face |
 | Optional public/voice.mp3 | Audio | Personal voice memo |
-| Paper, ribbon, stems and tag | 320 × 330 viewBox | Editable paths in Bouquet.tsx. The CRT, USB and tabletop use CSS and need no image files. |
+| Paper, ribbon, stems and tag | 320 × 330 viewBox | Editable paths in Bouquet.tsx. |
 
 Use self-contained flower SVGs with an 80 × 80 viewBox, and keep original artwork or assets you have permission to distribute. Four additional open-source fonts come from the installed Fontsource packages and are bundled locally.
 
 ## State and composition
 
-The store’s `choice` contains ordered `flowers: Flower[]`, `paper`, `ribbon`, `ribbonStyle` and `tag`. Duplicate flower IDs are separate stems. `scene` is builder, wrapped, bloom, plug or desktop. `opened` tracks discovered items, `windows` holds the open window IDs in stacking order, and `checked` stores completed plans. The feature saves choices, scene, opened items and checked plans under `littlehome.memory-stick.v1`. Window positions are temporary. Sound starts muted.
+The store’s `choice` contains ordered `flowers: Flower[]`, `paper`, `ribbon`, `ribbonStyle` and `tag`. Duplicate flower IDs are separate stems. `scene` is builder, wrapped, bloom or desktop. `opened` tracks discovered items, `windows` holds the open window IDs in stacking order, and `checked` stores completed plans. The feature saves choices, scene, opened items and checked plans under `littlehome.memory-stick.v1`. Window positions are temporary. Sound starts muted.
 
 The builder enforces three to five stems and a 40-character tag. Each selection slot has a stable stagger and fan angle so the same bouquet appears after refresh and in the desktop photo. Rendering proceeds from paper backing and greenery through stems and heads to folded paper, ribbon and tag. PNG export serializes that composition, decodes it as a local SVG image and draws it onto a transparent canvas. Bloom uses the same rasterizer at 80 pixels wide, reads RGBA samples, and draws colored three-pixel dots on a four-pixel grid from bottom to top. Reduced motion presents the finished image immediately.
 
-The USB port accepts a pointer collision or the accessible button action. Desktop windows move from their title bars. Clicking a window or its taskbar tab brings it forward. Close a window on a phone to return to the guided prompt. The Start menu can reopen any item or return to the builder.
+The bloom opens directly into the memories. Desktop windows move from their title bars. Clicking a window or its taskbar tab brings it forward. Close a window on a phone to return to the guided prompt. The Start menu can reopen any item or return to the builder.
 

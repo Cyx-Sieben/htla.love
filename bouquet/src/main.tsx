@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { MotionConfig } from "framer-motion";
 import { Builder } from "./Builder";
-import { Bloom, Plug } from "./Scenes";
+import { Bloom } from "./Scenes";
 import { Desktop } from "./Desktop";
 import { config } from "./config";
 import { useGift } from "./store";
@@ -77,8 +77,6 @@ function App() {
           <Builder />
         ) : scene === "bloom" ? (
           <Bloom />
-        ) : scene === "plug" ? (
-          <Plug />
         ) : (
           <Desktop />
         )}
@@ -95,7 +93,7 @@ function App() {
               your bouquet. Continue to see your own flowers light up.
             </p>
             <p>
-              Drag or tap the USB. On the desktop, tap an icon or use Tab and
+              After the bloom, open your memories. On the desktop, tap an icon or use Tab and
               Enter. Drag a pink title bar to move a window, or use its taskbar
               button to bring it forward.
             </p>

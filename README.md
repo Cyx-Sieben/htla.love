@@ -69,3 +69,12 @@ In a maze, # is a hedge and . is a path. Keep the start at row 2, column 2 and t
 ## Bouquet and memory stick
 
 The flower stall now opens its own interactive experience. For components, setup, asset sizes and personalization, see [the feature guide](bouquet/README.md).
+
+
+## Gallery of Us
+
+Open `gallery/editor.html` on the running site. It loads the current album. Add photographs, change captions, or remove frames, then export **album.json**. Keep the exported file as your backup. The editor only changes your draft until you publish it.
+
+Replace `dist/gallery/album.json` in your source project. For this repository's existing GitHub Pages setup, upload the same file as `gallery/album.json` on the **gh-pages** branch. For a manual Vercel deployment, redeploy the updated dist folder. Published photographs on public GitHub Pages are visible to visitors.
+
+The gallery uses ordinary HTML, CSS, JavaScript and JSON with no build step. Each album entry has a `src` (embedded image or relative file path) and a `caption`. An empty array displays an empty museum. Six frames fit on each wall. The sample illustrations can all be replaced. The Flower Stall source lives in `bouquet/`; after editing it, run `npm ci` and `npm run build` there. The build writes directly into `dist/bouquet/`.

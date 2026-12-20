@@ -22,7 +22,7 @@ export type Choices = {
   ribbonStyle: keyof typeof styles;
   tag: string;
 };
-export type Scene = "builder" | "wrapped" | "bloom" | "plug" | "desktop";
+export type Scene = "builder" | "wrapped" | "bloom" | "desktop";
 type State = {
   choice: Choices;
   scene: Scene;
@@ -122,7 +122,7 @@ export const useGift = create<State>()(
           scene:
             picked.length >= 3 &&
             ["wrapped", "bloom", "plug", "desktop"].includes(String(p.scene))
-              ? p.scene!
+              ? String(p.scene) === "plug" ? "desktop" : p.scene!
               : "builder",
           opened: Array.isArray(p.opened)
             ? [...new Set(p.opened.filter((i) => known(items, i)))]

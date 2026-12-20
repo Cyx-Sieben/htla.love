@@ -71,8 +71,8 @@ routes.maze=()=>{
 };
 routes.sea=()=>{
   let count=0;
-  const hour=today().getHours();
-  room.innerHTML='<h2>I miss him</h2><button class="scene '+(hour<7||hour>=19?'night':'')+'" id="beach" aria-label="Give the sea lions a cuddle">'+img('lion-girl')+img('lion-boy')+'</button><p class="hint">Tap the sea lions for a little cuddle.</p><button class="primary" id="miss">I miss you</button><p class="msg" id="seaLine" aria-live="polite"></p>';
+  room.innerHTML='<h2>I miss him</h2><button class="cove" id="beach" aria-label="Cuddle the shark and sea lion"><canvas aria-label="A smiling shark in square glasses holds a blue sea lion in round glasses as they watch the ocean." role="img"></canvas></button><p class="hint">Tap them for a little squeeze.</p><button class="primary" id="miss">I miss you</button><p class="msg" id="seaLine" aria-live="polite"></p>';
+  const cove=mountCove($('beach').querySelector('canvas'));
   const timers=new Set();
   function pop(){
     const h=document.createElement('span');
@@ -88,6 +88,7 @@ routes.sea=()=>{
     timers.add(t)
   }
   $('beach').onclick=()=>{
+    cove.hug();
     pop();
     if(++count===5)$('seaLine').textContent=love(G.secret)
   };
@@ -95,7 +96,7 @@ routes.sea=()=>{
     pop();
     pop();
     $('seaLine').textContent=love('I miss you too, [HER NAME]. See you soon.');
-    $('beach').animate?.([{scale:'1'},{scale:'1.025'},{scale:'1'}],matchMedia('(prefers-reduced-motion: reduce)').matches?0:450)
+    cove.hug();
   };// A low-pass noise loop gives the beach a quiet swell when sound is enabled.
   let wave=null, swell=null, volume=null;
   function stopWaves(){
@@ -136,6 +137,7 @@ routes.sea=()=>{
   let loop=setInterval(pop,2600);
   dispose=()=>{
     clearInterval(loop);
+    cove.close();
     timers.forEach(clearTimeout);
     document.removeEventListener('soundchange',waves);
     stopWaves()

@@ -150,7 +150,7 @@ const corners=[
   ['gallery','Gallery of Us','Step inside our little museum.','#dfebdd','<img src="gallery/frame.svg" alt="">'],
   ['birthday','Your birthday','A wish for December 22.','#f3dce2','<img src="art/wish-cake.svg" alt="">'],
 ['maze','Find me for a hug','A tiny maze with me at the end.','#dbe9d8','<span class="duo">'+img('girl')+img('boy')+'</span>'],
-['sea','I miss him','Meet me by the waves.','#cce2ec','<span class="duo">'+img('lion-girl')+img('lion-boy')+'</span>'],
+['sea','I miss him','Meet me by the waves.','#cce2ec','<img class="cove-icon" src="art/cove-pair.webp" alt="">'],
 ['stories','Bedtime stories','One more page before sleep.','#cfcde7',doodle('book')],
 ['booth','Cloud photobooth','Three little moments to keep.','#d4eaf3',doodle('camera')],
 ['journal','Let it out','A quiet page for your thoughts.','#eedbdc',doodle('journal')],

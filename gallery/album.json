@@ -1,0 +1,26 @@
+[
+  {
+    "src": "../bouquet/cards/01.svg",
+    "caption": "Meadow postcard"
+  },
+  {
+    "src": "../bouquet/cards/02.svg",
+    "caption": "Blossom postcard"
+  },
+  {
+    "src": "../bouquet/cards/03.svg",
+    "caption": "Sunlight postcard"
+  },
+  {
+    "src": "../bouquet/cards/04.svg",
+    "caption": "Seaside postcard"
+  },
+  {
+    "src": "../bouquet/cards/05.svg",
+    "caption": "Evening postcard"
+  },
+  {
+    "src": "../bouquet/cards/06.svg",
+    "caption": "Starlight postcard"
+  }
+]

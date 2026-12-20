@@ -1,7 +1,7 @@
 // Raise the version when updating offline assets.
-const cacheName='little-home-v3-'+new URL(self.registration.scope).pathname;
+const cacheName='little-home-v4-'+new URL(self.registration.scope).pathname;
 importScripts('./bouquet-cache.js');
-const files=[...self.bouquetFiles,'./','index.html','style.css','app.js','data.js','activities.js','booth.js','celebrations.js','spotify.js','manifest.webmanifest',...['boy.svg','girl.svg','cat-boy.svg','cat-girl.svg','lion-boy.svg','lion-girl.svg','puppy.svg','envelope.svg','flower-stall.svg','wish-cake.svg','wish-cake-unlit.svg','icon.png','icon-512.png','home-stitch.ttf'].map(n=>'art/'+n)];
+const files=[...self.bouquetFiles,'gallery/','gallery/index.html','gallery/frame.svg','gallery/museum.js','gallery/museum.css','gallery/album.json','./','index.html','style.css','app.js','data.js','activities.js','booth.js','celebrations.js','spotify.js','manifest.webmanifest',...['boy.svg','girl.svg','cat-boy.svg','cat-girl.svg','lion-boy.svg','lion-girl.svg','puppy.svg','envelope.svg','flower-stall.svg','wish-cake.svg','wish-cake-unlit.svg','icon.png','icon-512.png','home-stitch.ttf'].map(n=>'art/'+n)];
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(files)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{

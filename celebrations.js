@@ -1,5 +1,6 @@
 'use strict';
 (() => {
+  routes.gallery = () => location.assign('./gallery/');
   routes.flowers = () => { location.assign('./bouquet/'); };
   routes.birthday=()=>{
     const b=G.birthday;
@@ -20,3 +21,4 @@
     };
   };
 })();
+
